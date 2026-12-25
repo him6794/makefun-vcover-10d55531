@@ -56,7 +56,7 @@ def _solve_one(tokens, i, N, M):
                 m ^= nb & -nb
         return cnt
 
-    def dfs(mask, cur, best):
+    def dfs(mask, cur, best, adj=adj):
         if mask == 0:
             return min(best, cur)
         if cur + matching_lb(mask) >= best:
