@@ -74,6 +74,9 @@ def _solve_one(tokens, i, N, M):
                 bd = d; bn = nb; bv = v
         if bd == 0:
             return min(best, cur)
+        if bd == 1:
+            # Leaf edge: taking either endpoint costs 1 and removes it.
+            return dfs(mask & ~(1 << bv), cur + 1, best)
         # include bv
         best = dfs(mask & ~(1 << bv), cur + 1, best)
         # exclude bv: all neighbours taken
