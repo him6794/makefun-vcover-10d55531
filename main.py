@@ -43,7 +43,7 @@ def _solve_one(tokens, i, N, M):
             m &= ~(1 << bv)
         return cnt
 
-    def matching_lb(mask):
+    def matching_lb(mask, limit=1 << 30):
         m = mask
         cnt = 0
         while m:
@@ -53,13 +53,15 @@ def _solve_one(tokens, i, N, M):
             m ^= lb
             if nb:
                 cnt += 1
+                if cnt >= limit:
+                    return cnt
                 m ^= nb & -nb
         return cnt
 
     def dfs(mask, cur, best, adj=adj):
         if mask == 0:
             return min(best, cur)
-        if cur + matching_lb(mask) >= best:
+        if cur + matching_lb(mask, best - cur) >= best:
             return best
         # max-degree vertex in mask
         bv = -1; bn = 0; bd = 0
